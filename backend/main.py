@@ -8,6 +8,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from config import DATA_ENDPOINTS, HEALTH_ENDPOINTS, METRIC_ENDPOINTS
 
@@ -30,6 +31,11 @@ app.add_middleware(
 def _resolve_headers(headers: dict[str, str]) -> dict[str, str]:
     """Expand ${ENV_VAR} references in header values."""
     return {k: os.path.expandvars(v) for k, v in headers.items()}
+
+@app.get("/", response_class=HTMLResponse)
+async def root():
+    html_content = """<html><head><meta http-equiv="refresh" content="0; url=/docs"></head><body></body></html>"""
+    return HTMLResponse(content=html_content)
 
 
 @app.get("/health")
