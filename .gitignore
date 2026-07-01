@@ -1,0 +1,12 @@
+# Python
+backend/.env
+backend/__pycache__/
+backend/*.pyc
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Frontend (frontend/.gitignore handles node_modules etc.)
+frontend/dist/
